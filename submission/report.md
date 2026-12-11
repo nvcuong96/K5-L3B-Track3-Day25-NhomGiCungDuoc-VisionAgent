@@ -55,13 +55,27 @@ Không suy false abstain trên ảnh sạch từ tập chỉ gồm ảnh lỗi/i
 
 ## 7. Handwriting Case
 
-TODO: chọn 1 ca liên quan chữ viết tay và GHI RÕ image_id cùng trace_id của nó (vd `inv_01`; ảnh này phải có
-has_handwriting=true trong gold.jsonl). Đính kèm overlay `overlays/<image_id>.png` (vd `![](overlays/inv_01.png)`);
-TA sẽ đối chiếu với overlay do script chấm tự vẽ. Mô tả bằng lời: gold box ở đâu, pred box ở đâu, model đọc ra gì.
-Phân tích nguyên nhân gốc: lỗi độ phân giải / lỗi ngôn ngữ (đọc sai) / lỗi grounding (khoanh lệch), có bằng chứng
-(raw_response, thử lại với max_pixels cao hơn, crop...). Nếu các ca đã kiểm tra đều thành công, báo cáo trung thực
-kết quả và giới hạn mẫu thử; không tạo hoặc bịa lỗi. Phân tích ca thành công có bằng chứng vẫn đáp ứng mục này.
-Main không có cờ `max_pixels`; dùng bảng sweep và `raw_response`, không sửa CLI để chạy lại.
+- **Ca được chọn:** `image_id = pod_01` (`category = pod`, `has_handwriting = true` trong `gold.jsonl`)
+- **Trace:** `trace_id = 7b25390cb8124505` (model `Qwen/Qwen3-VL-4B-Instruct`, ngân sách mặc định của server `DEFAULT_MAX_PIXELS = 401408`, 364 visual tokens, `latency_ms = 8055.53 ms`)
+- **Overlay đối chiếu:**
+
+![](overlays/pod_01.png)
+
+### Mô tả kết quả bằng bằng chứng
+
+- **Gold box (xanh lá):** `[179, 526, 553, 691]` — khoanh sát ô chữ ký viết tay **"J. Carter"** trong trường `Recipient Signature:` ở giữa tờ phiếu giao hàng.
+- **Predicted box (đỏ):** `[78, 52, 609, 991]` — bao trùm gần như toàn bộ tờ phiếu **"Package Delivery Slip"** (chiếm ~49,9% diện tích ảnh), gồm cả tiêu đề, mục đánh dấu tick viết tay `"Delivered"`, chữ ký `"J. Carter"` và ngày viết tay `"2025-01-19"`.
+- **Chỉ số định lượng:** Quyết định `APPROVE` khớp `gold_decision = APPROVE`, nhưng **IoU = 0.1238** (< 0.5) nên **không đạt Strict Joint Pass** (rơi vào trường hợp *đúng quyết định, sai bằng chứng*).
+- **Trích `raw_response` từ `raw_traces.jsonl` (`7b25390cb8124505`):**
+  `{"bbox_2d": [78, 52, 609, 991], "rationale": "The delivery slip shows a signature and 'Delivered' status, indicating the package was delivered and signed.", "decision": "APPROVE", "abstain": false, "abstain_reason": null}`
+
+### Phân tích nguyên nhân gốc
+
+1. **Không phải lỗi độ phân giải hay lỗi đọc chữ (ngôn ngữ):** Model nhận diện chính xác cả dấu tick ở ô `"Delivered"` lẫn sự hiện diện của chữ ký viết tay (`"shows a signature and 'Delivered' status"`). Đối chiếu với bảng sweep (`token_sweep.csv`), ngân sách mặc định 401408 (~364–374 visual tokens) vẫn cho phép khoanh vùng nhỏ ở mức hợp lý (IoU = 0.4484 trên `sweep_damage`, và đạt 0.5241 ở mức thấp hơn 100352). Hơn nữa, ở ảnh chữ viết tay còn lại trong tập `main` là `inv_01` (`trace_id = 8fbe4dc142ca464d`, 384 visual tokens), model đọc chính xác số tiền viết tay **"250.000 VND"** và khoanh đúng dòng **"Tổng cộng: 250.000 VND"** (`[468, 817, 885, 890]` so với gold `[612, 806, 905, 903]`, đạt **IoU = 0.5119** và **Strict Joint Pass**).
+2. **Nguyên nhân gốc là lỗi grounding (khoanh quá rộng / over-broad localization) do gộp nhiều bằng chứng và độ mở của rule POD:**
+   - Trong `rationale`, model viện dẫn đồng thời **hai vùng bằng chứng nằm cách xa nhau** trên tờ phiếu: ô tick `"Delivered"` ở phía trên và chữ ký `"J. Carter"` ở giữa, dẫn tới việc sinh một bounding box lớn bao trọn cả tờ phiếu giao hàng thay vì khoanh riêng chữ ký.
+   - Quy tắc của loại `pod` (`"APPROVE if the image proves delivery (package at the door, or a signed delivery slip)... bbox_2d = the package or the signature"`) nhắc trực tiếp cụm `"signed delivery slip"`, khiến model thiên về định vị cả vật thể *delivery slip* thay vì chỉ ô `Recipient Signature`.
+3. **Giới hạn & hướng cải thiện:** Kết quả cho thấy với tài liệu có chữ viết tay như phiếu giao hàng, mô hình có thể **đúng kết luận nhưng khoanh bằng chứng quá rộng** nếu không ràng buộc chặt phạm vi grounding. Ở phiên bản cải tiến (như hướng zoom-in/crop ở bài bonus B3), nên siết prompt yêu cầu khoanh chặt riêng vùng chữ ký viết tay hoặc tách bước định vị trường `Recipient Signature` trước khi xác minh chữ ký.
 
 ## 8. Kết luận & hạn chế
 
