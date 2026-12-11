@@ -32,13 +32,20 @@ def box_errors(box) -> list[str]:
     """
     if not isinstance(box, (list, tuple)) or len(box) != 4:
         return ["box cần đúng 4 số"]
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in box):
+    if any(
+        isinstance(v, bool)
+        or not isinstance(v, (int, float))
+        or (isinstance(v, float) and not math.isfinite(v))
+        for v in box
+    ):
         return ["box cần 4 số hữu hạn, không phải bool"]
     x1, y1, x2, y2 = box
     errors = []
-    if not (0 <= x1 < x2 <= 1000 and 0 <= y1 < y2 <= 1000):
-        errors.append("tọa độ phải nằm trong 0–1000 và min < max")
-    if not BOX_AREA_MIN < box_area_ratio(box) < BOX_AREA_MAX:
+    if not (0 <= x1 < x2 <= 1000):
+        errors.append("tọa độ x phải nằm trong 0–1000 và min < max")
+    if not (0 <= y1 < y2 <= 1000):
+        errors.append("tọa độ y phải nằm trong 0–1000 và min < max")
+    if not errors and not BOX_AREA_MIN < box_area_ratio(box) < BOX_AREA_MAX:
         errors.append("diện tích box ngoài giới hạn")
     return errors
 
