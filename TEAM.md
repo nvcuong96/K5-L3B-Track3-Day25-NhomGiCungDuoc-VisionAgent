@@ -27,8 +27,8 @@ Mỗi thành viên tự hoàn thiện hai dòng trải nghiệm cá nhân bên d
 
 - Vai trò: Infra & Sweep Lead.
 - Phần đã làm (file / commit): `src/lab25/sweep.py`, `src/lab25/prompts.py`, token sweep; `78c0eff`, `dd1543b`.
-- Điều đã hiểu được: cá nhân tự điền.
-- Khó khăn và cách xử lý: cá nhân tự điền.
+- Điều đã hiểu được: Cách host `Qwen/Qwen3-VL-4B-Instruct` (4-bit) trên Colab T4 qua FastAPI + ngrok; mối quan hệ giữa `max_pixels` với `visual_tokens`, `latency_ms`, `peak_memory_mb` và cách chọn `sweet spot` (`100352`) trong `token_sweep.csv`; nguyên tắc chạy tuần tự để giữ nguyên vẹn hash chain `submission/raw_traces.jsonl`.
+- Khó khăn và cách xử lý: Dán nhầm cả câu lệnh `ngrok config add-authtoken` vào Colab Secret và gặp lỗi `PyngrokNgrokError` (`Authtoken already set`) khi chạy lại cell cuối -> sửa lại chỉ lưu đúng chuỗi token trong `NGROK_AUTH_TOKEN` và bỏ qua `ngrok.set_auth_token` khi tunnel/runtime vẫn còn sống.
 
 ## NguyenVanCuong-2A202603750
 
