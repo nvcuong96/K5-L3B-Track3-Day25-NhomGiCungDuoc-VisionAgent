@@ -11,8 +11,8 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Lã Thái Minh | 2A202603756 | Infra & Sweep Lead, Stress Test & QA Lead | TODO |
-| 2 | Nguyễn Văn Cường | 2A202603750 | Data & Probe Lead | TODO |
+| 1 | Lã Thái Minh | 2A202603756 | Infra & Sweep Lead | TODO |
+| 2 | Nguyễn Văn Cường | 2A202603750 | Data & Probe Lead, Stress Test & QA Lead | TODO |
 | 3 | Nguyễn Anh Quân | 2A202603950 | Core Pipeline Lead | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
