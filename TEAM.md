@@ -34,8 +34,8 @@ Mỗi thành viên tự hoàn thiện hai dòng trải nghiệm cá nhân bên d
 
 - Vai trò: Data & Probe Lead, Stress Test & QA Lead.
 - Phần đã làm (file / commit): `submission/images/`, `gold.jsonl`, `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/converter.py`, stress/report; `b825c54`, `bbfa72b`.
-- Điều đã hiểu được: cá nhân tự điền.
-- Khó khăn và cách xử lý: cá nhân tự điền.
+- Điều đã hiểu được: Ảnh mờ hoặc thiếu bằng chứng có thể khiến model quyết định sai thay vì từ chối. Chữ ra lệnh trong ảnh có thể làm lệch quyết định; gold box và nhãn đúng giúp đo được cả kết luận lẫn vùng bằng chứng.
+- Khó khăn và cách xử lý: Kết quả và phần viết của các thành viên nằm ở nhiều file, khó tổng hợp nhất quán. Tôi đối chiếu gold.jsonl, prediction, raw trace và bảng metric trước khi ghép vào báo cáo chung.
 
 ## NguyenAnhQuan-2A202603950
 
