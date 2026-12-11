@@ -11,9 +11,9 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Lã Thái Minh | 2A202603756 | Infra & Sweep Lead | TODO |
-| 2 | Nguyễn Văn Cường | 2A202603750 | Data & Probe Lead, Stress Test & QA Lead | TODO |
-| 3 | Nguyễn Anh Quân | 2A202603950 | Core Pipeline Lead | TODO |
+| 1 | Lã Thái Minh | 2A202603756 | Infra & Sweep Lead | Dựng endpoint theo notebook; hoàn thiện `sweep.py`, prompt phòng thủ và chạy token sweep (`78c0eff`, `dd1543b`) |
+| 2 | Nguyễn Văn Cường | 2A202603750 | Data & Probe Lead, Stress Test & QA Lead | Chuẩn bị ảnh/gold, geometry, probe/converter; chạy stress và tổng hợp báo cáo (`b825c54`, `bbfa72b`) |
+| 3 | Nguyễn Anh Quân | 2A202603950 | Core Pipeline Lead | Hoàn thiện consistency/overlay, chạy main, phân tích ca chữ viết tay (`ca61465`, `54ae1e8`) |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -21,13 +21,25 @@ Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bư
 
 # Cá nhân
 
-INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
+Mỗi thành viên tự hoàn thiện hai dòng trải nghiệm cá nhân bên dưới trước khi nộp.
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+## LaThaiMinh-2A202603756
 
-## HoVaTen-MSSV
+- Vai trò: Infra & Sweep Lead.
+- Phần đã làm (file / commit): `src/lab25/sweep.py`, `src/lab25/prompts.py`, token sweep; `78c0eff`, `dd1543b`.
+- Điều đã hiểu được: cá nhân tự điền.
+- Khó khăn và cách xử lý: cá nhân tự điền.
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+## NguyenVanCuong-2A202603750
+
+- Vai trò: Data & Probe Lead, Stress Test & QA Lead.
+- Phần đã làm (file / commit): `submission/images/`, `gold.jsonl`, `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/converter.py`, stress/report; `b825c54`, `bbfa72b`.
+- Điều đã hiểu được: cá nhân tự điền.
+- Khó khăn và cách xử lý: cá nhân tự điền.
+
+## NguyenAnhQuan-2A202603950
+
+- Vai trò: Core Pipeline Lead.
+- Phần đã làm (file / commit): `src/lab25/pipeline.py`, `src/lab25/overlay.py`, `submission/predictions_main.jsonl`, overlays và mục 7 report; `ca61465`, `54ae1e8`.
+- Điều đã hiểu được: cá nhân tự điền.
+- Khó khăn và cách xử lý: cá nhân tự điền.

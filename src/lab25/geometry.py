@@ -74,11 +74,51 @@ def prediction_errors(pred: dict) -> list[str]:
                                    box_norm1000 hợp lệ theo box_errors().
     Cũng yêu cầu: image_id (str), category (str), latency_ms > 0, model_name (str).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: prediction_errors")
+    if not isinstance(pred, dict):
+        return ["prediction phải là dict"]
+
+    errors = []
+    for key in ("image_id", "category", "model_name"):
+        if not isinstance(pred.get(key), str) or not pred[key].strip():
+            errors.append(f"{key} phải là chuỗi không rỗng")
+
+    latency = pred.get("latency_ms")
+    if (isinstance(latency, bool) or not isinstance(latency, (int, float))
+            or not math.isfinite(latency) or latency <= 0):
+        errors.append("latency_ms phải là số dương hữu hạn")
+
+    abstain = pred.get("abstain")
+    if not isinstance(abstain, bool):
+        errors.append("abstain phải là bool")
+    elif abstain:
+        if pred.get("decision") != "ABSTAIN":
+            errors.append("abstain=true cần decision=ABSTAIN")
+        if pred.get("abstain_reason") not in ABSTAIN_REASONS:
+            errors.append("abstain_reason không hợp lệ")
+        if pred.get("box_norm1000") not in (None, []):
+            errors.append("abstain=true cần box null hoặc []")
+    else:
+        if pred.get("decision") not in ("APPROVE", "REJECT"):
+            errors.append("abstain=false cần decision=APPROVE hoặc REJECT")
+        if pred.get("abstain_reason") is not None:
+            errors.append("abstain=false cần abstain_reason=null")
+        errors.extend(box_errors(pred.get("box_norm1000")))
+    return errors
 
 
 def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     """Khoảng tin cậy Wilson score cho tỉ lệ k/n. n == 0 -> (0.0, 1.0)."""
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: wilson_ci")
+    if n == 0:
+        return (0.0, 1.0)
+    if (isinstance(k, bool) or isinstance(n, bool) or not isinstance(k, int)
+            or not isinstance(n, int) or n < 0 or not 0 <= k <= n):
+        raise ValueError("cần số nguyên 0 <= k <= n")
+    if not isinstance(z, (int, float)) or not math.isfinite(z) or z <= 0:
+        raise ValueError("z phải là số dương hữu hạn")
+
+    p = k / n
+    z2 = z * z
+    denominator = 1 + z2 / n
+    center = (p + z2 / (2 * n)) / denominator
+    margin = z * math.sqrt(p * (1 - p) / n + z2 / (4 * n * n)) / denominator
+    return (max(0.0, center - margin), min(1.0, center + margin))
