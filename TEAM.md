@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** NhomGiCungDuoc (khớp `group_name` trong `submission/group_info.json`)
+- **Level/lớp:** L3B (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
+- **Link repo nhóm:** https://github.com/nvcuong96/K5-L3B-Track3-Day25-NhomGiCungDuoc-VisionAgent.git
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,10 +11,9 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Lã Thái Minh | 2A202603756 | Infra & Sweep Lead, Stress Test & QA Lead | TODO |
+| 2 | Nguyễn Văn Cường | 2A202603750 | Data & Probe Lead | TODO |
+| 3 | Nguyễn Anh Quân | 2A202603950 | Core Pipeline Lead | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
