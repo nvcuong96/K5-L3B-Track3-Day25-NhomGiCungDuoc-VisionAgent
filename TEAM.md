@@ -40,6 +40,6 @@ Mỗi thành viên tự hoàn thiện hai dòng trải nghiệm cá nhân bên d
 ## NguyenAnhQuan-2A202603950
 
 - Vai trò: Core Pipeline Lead.
-- Phần đã làm (file / commit): `src/lab25/pipeline.py`, `src/lab25/overlay.py`, `submission/predictions_main.jsonl`, overlays và mục 7 report; `ca61465`, `54ae1e8`.
-- Điều đã hiểu được: cá nhân tự điền.
-- Khó khăn và cách xử lý: cá nhân tự điền.
+- Phần đã làm (file / commit): `src/lab25/geometry.py` (`box_errors`), `src/lab25/pipeline.py` (`enforce_consistency`), `src/lab25/overlay.py`, `submission/predictions_main.jsonl`, `submission/overlays/` và mục 7 `submission/report.md`; `ca61465`, `54ae1e8`.
+- Điều đã hiểu được: Nguyên tắc Evidence-First và cách dùng `enforce_consistency` để ép đầu ra VLM về schema nhất quán (tự động chuyển sang `ABSTAIN` khi thiếu box hoặc box vi phạm ràng buộc diện tích/toạ độ); sự khác biệt giữa Decision Accuracy và Region IoU@0.5 / Strict Joint Pass (điển hình là ca `pod_01` đúng quyết định `APPROVE` nhưng khoanh cả tờ phiếu thay vì ô chữ ký nên IoU chỉ đạt 0.1238); và cách `raw_traces.jsonl` hash chain kết hợp `converter.py` giúp kiểm chứng box tái dựng từ `raw_response`.
+- Khó khăn và cách xử lý: Phải phối hợp thứ tự chạy model tuần tự với các thành viên khác để không làm gãy hash chain của `submission/raw_traces.jsonl`, đồng thời phải hoàn thiện `box_errors` sớm cho Data Lead trước khi gán nhãn `gold.jsonl` và xử lý chuẩn xác EXIF/toạ độ biên khi vẽ overlay -> giải quyết bằng cách tách rõ thứ tự `git pull` → chạy → `commit/push`, kiểm tra trực quan ảnh trong `submission/overlays/` và viết script đối chiếu lại chuỗi băm cùng box tái dựng sau khi chạy `main`.
